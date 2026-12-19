@@ -12,6 +12,13 @@ export default [
   },
   js.configs.recommended,
   {
+    files: ["scripts/**/*.cjs"],
+    languageOptions: {
+      sourceType: "commonjs",
+      globals: globals.node,
+    },
+  },
+  {
     files: ["assets/js/**/*.js", "scripts/**/*.{js,mjs}", "tests/**/*.mjs"],
     languageOptions: {
       ecmaVersion: "latest",
