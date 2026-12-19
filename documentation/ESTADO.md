@@ -1,4 +1,362 @@
-# Ecuador Vivo — estado vigente (2026-10-19)
+# Ecuador Vivo — estado vigente (2026-10-23)
+
+## Decisión más reciente: pausar SIG/Studio y priorizar web/contenido
+
+Aplicada después de la consolidación. El usuario autorizó descartar sin un
+respaldo nuevo los mapas y proyectos guardados del editor. Se detuvo el servidor
+8534, se retiraron dependencias exclusivas, Blender/Manim y datos de demostración
+climática, y se conservó el código, las compilaciones y el Python compartido.
+El lanzador avisa la pausa; solo `-Resume` reactiva el flujo normal.
+
+Registro: `PAUSA-SIG-STUDIO-20261023.md`. Se retiraron 61.043 archivos,
+4.511.170.835 bytes lógicos (4,51 GB / 4,201 GiB), en 27 objetivos comprobados.
+Se compararon antes/después los SHA-256 de 10.365 archivos protegidos. Web,
+panel personal, datos propios del contenido y proyectos HyperFrames/Remotion
+conservados. No recrear el SIG/editor como prioridad ni reinstalar sus motores
+por rutina. Una reanudación debe ser una decisión explícita del usuario.
+
+Pruebas posteriores: web JavaScript completa (40 archivos, 34 entradas), panel
+web 22 pruebas, extractivas 15, adaptador Remotion de Mazar 13. Tres pruebas
+adicionales cubren la pausa/reanudación del lanzador; el arranque real bloqueado
+y el puerto cerrado también se comprobaron. No se publicó una nueva versión.
+
+El registro siguiente describe la consolidación anterior a esta decisión;
+su conservación de proyectos del editor fue sustituida por la autorización
+posterior de borrarlos. No restaurarlos por accidente desde un inventario viejo.
+
+## Consolidación vigente · 23 de octubre
+
+Carpeta única: `C:/Users/JHONY CONTERON/OneDrive/Documentos/GitHub/fallas-ecuador`.
+Web, Inicio, SIG, Studio, Recursos y editor conservados. Las revisiones
+retiradas se respaldaron en un borrador de release de GitHub, sin publicar
+videos ni mezclar los cambios locales pendientes con `main`.
+Registro y recuperación: `CONSOLIDACION-20261023.md`.
+
+Colección externa final integrada en `videos/ciencia-humor-ecuador/`: cinco
+MP4, proyectos editables, voces, música, subtítulos, fuentes e investigación.
+Los originales duplicados externos fueron retirados tras verificar respaldo
+e integridad. Índice de todos los temas: `videos/README.md`.
+Mazar usa `LOCUCION-SISTEMA-2026.txt`, 298,4 s y 34 escenas; las cinco
+historias extractivas conservan su narración parcial y revisión actual.
+
+Se compararon sin cambios 11.634 archivos protegidos del proyecto y los
+576 archivos de la colección/investigación, antes de actualizar estos
+índices. Pasaron 34 pruebas de Inicio, recuperación, Recursos y SIG, 15 de
+extractivas y 13 del adaptador Remotion de Mazar. La aplicación respondió
+HTTP 200. El catálogo mantiene cuatro advertencias científicas documentadas;
+esto no equivale a una revisión científica nueva.
+
+Los apartados siguientes conservan el estado funcional del laboratorio local
+y sus antecedentes. No sobrescribir esos desarrollos al retomar otra tarea.
+
+## Decisión vigente: solo datos públicos, SIN solicitudes
+
+### Entrega local: guia y arranque
+
+Por decision del usuario, mantener el laboratorio local hasta mejorarlo: sin
+commit/push ni publicacion. GUIA-INCENDIOS-LOCAL.md en la raiz explica arranque,
+simulacion, limites, exportacion, cierre y recuperacion. Doble clic en
+INICIAR-INCENDIOS.cmd, que delega al unico lanzador tools/fire/start-lab.ps1.
+Este detecta instancia existente sin duplicarla ni matar procesos; -CheckOnly
+comprueba motor uniforme, entorno geografico y ForeFire/WSL sin iniciar servidor.
+
+### Selección de otra zona y ejecución desde el visor
+
+Implementado Escenario → Simular otra zona de Quito: zona cuadrada por clic o
+coordenadas, ignición independiente, lado1,8/2,4/3,6km, duración5–60min, viento
+constante supuesto0–8m/s y procedencia meteorológica. Recorte real Copernicus
+DSM30m, ForeFire espacial en WSL, trabajo asíncrono de uno en uno, tiempos
+nativos, reproducción y exportación. Pruebas completas por coordenadas en
+Ilaló y por clics del mapa terminadas. Área piloto centro/sur y valles, NO todo
+DMQ; combustible SH1 uniforme/humedad6%/viento/inicio hipotéticos. Sigue NO
+VALIDADO. Si toca el margen de15m, se rechaza el caso, no se dibuja truncado.
+Detalle y reproducibilidad: documentation/SIMULAR-ZONA-QUITO.md. Tareas y datos
+privados en _local/fire-jobs/<uuid>/; sin borrar casos previos ni publicar.
+El lanzador tools/fire/start-lab.ps1 usa ahora Python geográfico para servidor.
+
+### Última continuación: tres escenarios espaciales comparables
+
+Ejecutados tres casos ForeFire de dos horas, con 25 estados cada uno y DSM
+Quito real. Viento ERA5 de 24/09/2024 18 y 19 UTC, uniforme en el dominio,
+rotado de norte verdadero a UTM17S; factores arbitrarios 0,25/0,50/0,75.
+NO son reducciones calibradas a media llama ni probabilidades. SH1, humedad
+del combustible e inicio siguen siendo hipotéticos: NO reconstrucción del
+incendio ni pronóstico validado. Tiempos finales nativos: 7201/7202/7201 s,
+frente a 7200 s solicitados; el visor conserva esos desfases sin interpolar.
+En incendios.html → Escenario se selecciona un caso o «Comparar los tres
+factores». Contornos naranja/turquesa/violeta y reproducción revisados en
+navegador local. Servidor loopback 8543 actualizado, rutas de casos fijas.
+Planes, estados crudos y exportaciones en _local/fire-scenarios; no publicados.
+Ver documentación VERIFICACION-FOREFIRE.md. Esto sustituye las frases antiguas
+«sin conexión automática a ForeFire» y «no se cambió el visor» de más abajo.
+
+CONTINUACIÓN: ERA5 público víaOpen-Meteo adquirido para23–28sep2024UTC,
+144horas, celda[-78,5;-0,25], grilla0,25°≈25km, nearest/elevation=nan.
+Fuente/CSV/reciboSHA256/context.png en _local/fire-history/guapulo-20240924/
+weather-era5. Es contexto regional de reanálisis, NO estación ni viento30m
+de ladera/media llama; RHaireNOhumedadcombustible, sin conexiónautomática
+aForeFire. Conversión UTC−05 explícita y componentes de procedencia correctos,
+respecto a norte verdadero, todavía NO ejesUTM.
+Nuevosbenchmarks Iso0,3m/s fast-coarse yfast-fine PASS≤2m previo, erroresmáximos
+0,951458m/0,748543m. Cuatroensayos totales; warningfuels.ff persisteirrelevante
+paraIso pero no se oculta. Ver VERIFICACION-FOREFIRE.md. Sincontactos/costos/push.
+
+Usuario rechazó contactar instituciones. No enviar ni reactivar solicitud.
+Nuevo camino: verificación numérica analítica + escenarios experimentales.
+Ejecutados benchmarks ForeFire2.5.0 Iso: círculoR0=100m, velocidad0,1m/s,
+salidas0/100/300/600s, configuraciones coarse1m/10m y fine0,5m/5m.
+Criterio previamente fijado errorradial≤2m: ambasPASS, máximos0,443893m y
+0,363931m. Tiempos por nodo nativos, estados crudos/recibos conservados en
+_local/fire-benchmarks/iso-circle-{coarse,fine}; no sobreescritura.
+Advertencia fuels.ff ausente en ambas: Iso no usa combustible; NO demuestra
+validaciónRothermel ni campo. Documento documentation/VERIFICACION-FOREFIRE.md.
+No se cambió el casoQuito ni el visor ni se publicó. Próximo: benchmarks más
+amplios y meteorología pública/reanálisis con incertidumbre, sin prometer
+pronóstico validado paraEcuador ni tratar una comparaciónvisual como validación.
+
+## Solicitud de validación: límite de evidencia confirmado
+
+No se declara pronóstico validado. Auditoría reproducible
+scripts/audit_guapulo_validation.py verifica hashes, grilla, soporte y aritmética,
+sin equipararlos con validación de campo. Resultado en
+_local/fire-history/guapulo-20240924/validation-status.json.
+Revisión adicional: webmap municipal b5ffd2247e6b4101901525699883c32c remite
+a capas equivalentes sin fecha/evento; bdd_incendios_dmq/MapServer devuelve500
+«not started». El recurso UCE encontrado devuelveHTML, noPDF: no usar como estudio.
+Borrador técnico NO enviado: documentation/SOLICITUD-DATOS-GUAPULO-2024.md.
+La validación histórica requiere datos de captura ligados al evento, condiciones
+iniciales, combustibles/meteorología/supresión, evaluación reservada y revisión.
+No se rebajó ese criterio para satisfacer la etiqueta «validado».
+
+## Caso histórico iniciado: Guápulo–Auqui 2024
+
+NUEVO: fuente municipal GeoQuito Hosted/incendios_forestales_dmq_a:
+capa1 afectación61polígonos, capa2 cuadrantes6. Snapshot/metadatos/hashes
+en _local/fire-history/guapulo-20240924/municipal-vectors.25 candidatos
+intersectan recorte; sin campos de fecha/evento, NO identidad histórica validada.
+Originales60/61 inválidos; make_valid linework solo copias con recibo explícito.
+Contraste dNBR y RGB revisado comparison.png, amarilloafectación candidata,
+cian cuadrantesNOáreaquemada.3193/4175celdas de candidatos con soporteQA76,48%,
+NOprecisión. No forzar170,858ha candidatos a193,65haSNGR; selección no cubre
+necesariamente todoevento. Derechos no declarados: archivo privado sin publicar.
+Progreso: vectores georreferenciados reales obtenidos; sigue faltando identificación
+del evento, horas de captura/perímetros sucesivos, viento/combustible/supresión.
+
+ACTUALIZACIÓN: bandas B8A/B12 nativas20m descargadas y dNBR real calculado
+17sep/7oct; comparación RGB y derivados en _local/fire-history/guapulo-20240924/
+spectral-change. 24.118/32.580 celdas con soporte conjunto (74,027%), SCL4/5
+ambas fechas más erosión cuadrada radio2celdas40m. Huecos conservados.
+Offset efectivo0 según flag proveedor ya aplicado (STAC original-0,1); decisión,
+fuentes/hashes/TIFF quedan en analysis.json. No clasificación de severidad,
+hectáreas quemadas ni validación del motor. Posible bruma residual postimagen;
+no asumir QA despejado=sin humo. Seis pruebas focales y verificación TIFF real
+aprobadas. Próximo: huella oficial georreferenciada/CRS/error y datos meteorología,
+combustible, ignición y supresión. Visor aún muestra caso SH1 independiente.
+
+Ficha: documentation/INCENDIO-GUAPULO-2024.md; datos curados:
+data/fire/guapulo-2024-evidence.json. Descargados originales SNGR01/03/09,
+hashes/URLs/extracción local en _local/fire-history/guapulo-20240924.
+Mapas y boletín meteorológico revisados visualmente. Informe09 contiene huella
+en PDF, no vector con tiempos. Boletín INAMHI reproducido es pronóstico, no
+estación. No confundir período inicial13h30 con ignición medida ni hectáreas
+revisadas con curva de crecimiento. Caso SH1 sigue hipotético e independiente.
+Cinco escenas S2 descubiertas; ventanas SCL nativas20m efectivamente leídas.
+Pre17sep89,69% y post7oct99,07% celdas candidatas despejadas en recorteDSM;
+22sep0%; 27sep57,81%; 2oct78,15%. No garantía sin humo ni huella completa.
+Siguiente: bandas/offset y QA conjunto pre/post, perímetros originales/estaciones,
+combustibles y supresión; después reconstrucción. Ningún pronóstico validado.
+
+## Último avance: ForeFire espacial ejecutado sobre Quito
+
+CONTINUACIÓN: conectado el caso guardado a incendios.html mediante endpoint
+local fijo GET /api/fire/quito-fronts (no expone _local como carpeta). Adaptador
+scripts/export_forefire_case.py transforma UTM17S→WGS84 con always_xy, conserva
+frentes separados como LineString cerrados, nunca polígonos de área quemada.
+Alturas nativas se guardan en propiedades, no como alturas elipsoidales GeoJSON.
+Escenario → ForeFire: cargar, selector discreto de 11 estados, reproducir/pausar
+y ocultar. No interpola ni recalcula al cambiar parámetros del ensayo uniforme.
+Comprobación real en navegador: carga, estado 10=601 s solicitado600, reproducción
+avanzando y pausa. Evidencia: _local/fire-landscapes/quito-forefire-sh1/viewer-review.png.
+Servidor propio iniciado PID6824, loopback8543; no publicación. Cuatro pruebas
+ForeFire y dos servidor aprobadas; npm run check completo aprobado (38 archivos,
+32 entradas, 7 validadores; advertencias previas de catálogo conservadas).
+La advertencia inferior sobre no estar conectado describe el estado ANTERIOR.
+
+Este apartado sustituye los pendientes de ejecución espacial indicados abajo.
+`scripts/run_forefire_quito.py` ejecutó ForeFire 2.5.0, modelo
+RothermelAndrews2018, sobre las 14.400 elevaciones del DSM real de Quito
+(120×120, 30 m). Carga directa por bindings NumPy, sin depender del formato
+NetCDF antiguo. Verificados orden sur→norte, centros de celda y devolución
+exacta de todas las alturas por el motor antes de propagar.
+
+Combustible SH1 uniforme de la tabla del motor y viento local (3,0) m/s
+HIPOTÉTICOS; no son mediciones de Quito. Ignición también hipotética.
+Resultado: 11 estados, 17 nodos finales; el último tiempo nativo es 601 s
+aunque se solicitaron 600 s. Ambos tiempos quedan conservados en case.json.
+Control plano separado: 16 nodos y 606 s; no comparar como tiempos idénticos
+ni confundir este diagnóstico con validación física o de campo.
+
+Recibos y estados crudos, tabla de combustible, hash del DSM y metadatos:
+`_local/fire-landscapes/quito-forefire-sh1/case.json` y
+`_local/fire-landscapes/quito-flat-control-sh1/case.json`.
+Imagen diagnóstica revisada: `quito-forefire-sh1/preview.png` en esa carpeta,
+generada por `scripts/plot_forefire_quito.py`, con contexto y detalle del frente.
+Dos pruebas focales en tests/test_forefire_case.py aprobadas.
+
+IMPORTANTE: estos frentes todavía NO están conectados a incendios.html; el
+visor conserva su motor anterior de trayectoria de cabeza. Próximo paso:
+adaptador probado de frentes múltiples/huecos a coordenadas geográficas y
+controles del visor. Faltan combustibles, meteorología y validación local
+observados para cualquier interpretación operacional. Sin commit/push.
+
+## Cambio de rumbo aprobado: motor espacial y DEM real, no más ensayo de línea
+
+POST-REINICIO: WSL responde; Ubuntu no había quedado instalado. Se completó
+wsl --install --distribution Ubuntu --no-launch sin otro reinicio. PythonWSL
+3.14.4 x86_64 comprobado. Instalado python3.14-venv mediante repositoriosUbuntu
+firmados; venv exclusivo /opt/ecuador-vivo/forefire. ForeFire2.5.0 instalado con
+pip --only-binary=:all:, numpy2.5.4/matplotlib3.11.2 y demás versiones conservadas
+en _local/fire-engine-linux/official-smoke.json. No se tocó PythonWindows/Studio.
+scripts/verify_forefire.py ejecutó quickstartoficial (modeloIso): tiempo1000s,
+122FireNode en movimiento, salida exit0. pip check:sin dependencias rotas.
+Advertencia: no pudo leer ./ForeFire/fuels.ff. Iso no requiere combustible;
+esto NO verifica Rothermel ni un caso territorial. No ocultar advertencia.
+Recibo conserva raw_state/versiones/plataforma y marca ecuador_validation=false.
+No se inició servidorLinux ni se expuso red; invocación puntual con usuario root
+para instalación/verificación inicial. Antes de servicio persistente preparar
+usuario sin privilegios. Pendiente adaptadorNetCDF/combustibles/tiempoMeteorología
+para ejecutar y contrastar un casoespacial sobre paisajeQuito real.
+
+ACTUALIZACIÓN FINAL ENTORNO: WSL3.0.3.0/kernel6.18.54.1 instalado y comando
+--version funciona. Instalador elevado ya terminó. wsl --install --distribution
+Ubuntu --no-launch devuelve éxito: cambios se aplicarán tras REINICIAR WINDOWS.
+RebootPending=True. No reiniciado por agente. Ubuntu no apareció aún en lista;
+no se ejecutó ForeFire. Tras reinicio verificar wsl -l -v y Ubuntu, no asumir listo.
+wsl --status previo mostró error virtualización, pero HypervisorPresent=True;
+no inferir BIOS desactivado ni cambiar firmware: primero reiniciar y revisar.
+
+Usuario pidió aproximarse al video mediante fórmulas verificadas y paisaje real.
+ForeFire candidato espacial GPLv3, paquetes Linux/macOS; no atribuirle método del
+video sin fuente. WSL/Docker no instalados al inicio. Usuario autorizó instalar
+WSL+Linux, AVISAR antes de reiniciar, nunca reiniciar automáticamente.
+Intento no elevado wsl --install -d Ubuntu --no-launch no instaló. Iniciado
+instalador elevado mediante Start-Process -Verb RunAs -WindowStyleHidden,
+comando WindowsSystem32/wsl.exe --install --distribution Ubuntu --no-launch.
+Sigue activo al último control; WSL aún no comprobado utilizable. No relanzar
+instaladores concurrentes. No se ha ejecutado ForeFire ni validado su ejemplo.
+
+scripts/prepare_fire_landscape.py creó _local/fire-landscapes/quito-glo30:
+elevation_m, slope_degrees, aspect_grid_degrees, aspect_true_degrees GeoTIFF,
+mismos120x120/paso30m/EPSG32717;4archivos~201KB más manifest/procedencia/SHA256.
+Origen es el recorte Copernicus real existente, NO un nuevo DEM de alta resolución.
+14,400 alturas;13,924derivadas válidas, bordes/NoData conservados. Aspecto verdadero
+obtenido con PyProj inverseUTM+azimutGeodWGS84 de desplazamiento1m cuesta abajo,
+sin adivinar signo de convergencia. Centro26.486431°/aspectgrid129.8912°/true129.8824°.
+Pruebas2 y lectura/revisiónreal4TIFF aprobadas. Script rehúsa sobrescribir salida.
+No incluye combustible, meteorología, NetCDF específicoForeFire ni propagación.
+
+BúsquedaDEM: IGM tiene geovisor raster público conWMS/WMTS; no se verificó descarga
+dealturas originales de mayor resolución en el área. DatosAbiertosMDT respondió403.
+AW3D30 gratuito es30m; no presentar ALOSPALSAR12.5m comoDEM observado12.5m.
+
+## Continuación: motor numérico local aislado
+
+Puente DSM→ensayo: terrenoCellInfo devuelve orientación cuesta abajo respecto
+NORTE DE CUADRÍCULA (EPSG32717). Pruebas planos este/sur y plano horizontal
+comprueban signo y null en plano. cellSlopeInput transfiere SOLO pendiente,
+rechaza bordes/NoData/>45°, conserva celda/origen/fuente/30m/método4vecinos.
+Botón en Ladera uniforme copia pendiente al input; orientación geográfica NO se
+copia sin corrección de convergencia. Exportación añade input_context con
+procedencia; edición manual/nuevoDEM elimina atribución previa e invalida cálculo.
+Navegador Quito celda60,60:26.486431°, aspectoUTM129.9° (solo mostrado).
+Cálculo con viento10kmh/orientaciónmanual0 produjo500.0m sobreladera y447.5m
+horizontal; no representa incendio real ni cálculo espacial sobre todoDSM.
+
+Último incremento: pendiente uniforme0–45° y aspecto cuesta abajo0–359° admitidos
+por API/UI; no son extraídos del mapa/DSM. Pruebas sin viento a20° en cuatro
+orientaciones: cabeza cuesta arriba. Distancia horizontal derivada geométricamente
+para plano uniforme: s/sqrt(1+(tan(pendiente)*cos(heading-aspect))²); engine mantiene
+distancia sobreladera original, exporta ambas. Línea usa horizontal; sin viento
+puede dibujarse si pendiente>0. Suprimido fieldset duplicado viento/duración;
+exportadores mapa/DEM usan valores únicos engine-*. Referencia BehavePlusGTR249
+sec14.2 en método. Motor8pruebas aprobadas, UI caso0kmh/20°/aspect180° verificado.
+
+Continuación humedad: panel Escenario permite editar cinco clases de humedad
+combustible en porcentaje de masa seca (no humedad relativa). Contrato API exige
+las cinco si se proporciona moisture_percent; rechaza parciales/no finitos/texto.
+Límites del ensayo muertos1–60%, vivos1–300%; no son rangos de validación en campo.
+Exporta valores y origen user_hypothesis; defaults conservados para CLI existente.
+Referencia upstream no cambia. Pruebas motor6 aprobadas; comparación TL8 a10km/h:
+muertos6/7/8% ->378.3m/h,20/22/24% ->195.8m/h, demás parámetros iguales.
+Cambio de humedad invalida cálculo y proyección. Navegador verificó segundo caso.
+
+Avance siguiente: ensayo conectado visualmente con el inicio hipotético mediante
+línea geodésica discontinua, no perímetro. Slider minutos separado de observaciones.
+Dirección meteorológica desde norte comprobada con motor a0/90/180/270°: cabeza
+opuesta180°. Modelo JS headAdvance con pruebas cardinal/tiempo/contrato. Cambiar
+inicio o entradas invalida resultados; respuesta asíncrona obsoleta se descarta.
+Sin viento/pendiente no se proyecta dirección arbitraria. Planta facilita ver línea;
+en3D puede ocultarse detrás del terreno. Descargar incluye origen WGS84 si existe.
+Verificado navegador: inicio Quito, línea a60min y mitad a30min. Tests motor4,
+servidor2 y npmcheck38archivos/32entrypoints/7validadores aprobados. SIG intacto.
+
+Pyrothermel0.1.4 importado en Python3.12.15 portátil, sin modificar Studio ni PATH.
+tools/fire/setup-engine.ps1 verifica SHA256 de ambos artefactos oficiales.
+Instalación local ~199MB incluyendo descargas y fuente; no versionar _local.
+Servidor de cálculo activo http://127.0.0.1:8543/incendios.html (8542 sigue siendo
+visor estático sin API). Reiniciar con tools/fire/start-lab.ps1. Misma interfaz,
+panel Escenario incorpora ensayo homogéneo plano TL8/GR1, viento a media llama,
+humedades estándar explícitas y descarga JSON. NO perímetro geográfico ni incendio
+validado de Ecuador; el DEM/ignición del mapa no alimenta este cálculo todavía.
+No confundir viento del escenario geográfico con viento a media llama del ensayo.
+Ejemplo upstream results_final reproducido a 0/10/20km/h, tolerancia5.1e-7.
+La rutina superficial difiere de la rutina final de copas incluso en régimen
+superficial: comparación de referencia conserva la rutina original, sin mezclarlas.
+Pruebas: 3 motor +2 límites servidor; npm run check completo aprobado. Navegador
+real: cálculo TL8/10kmh/60min devuelve378.3m/h, llama2.53m,1961kW/m.
+Revisión encontró workerESM MapLibre omitido (404). Incorporado sin modificar
+desde el mismo tarball oficial; hash en PROVENANCE y prueba presencia RED/GREEN.
+Mapa satelital/relieve cargado nuevamente y panel de resultados verificado.
+Pendiente: combustible/meteorología territorial, propagación heterogénea, validación
+independiente y contraste con referencia de usuario. No proclamar herramienta final.
+
+## Laboratorio de incendios · primera base local, NO simulador terminado
+
+REVISIÓN INTERFAZ/NAVEGACIÓN: usuario rechazó recorte aislado y formulario.
+incendios.html ahora espacio cartográfico pantalla completa con MapLibre6.14.0
+vendorizado en assets/vendor con LICENSE/PROVENANCE. JS+CSS~1,16MB. ModoTerritorio
+activa proveedores explícitamente: Esri referencia satelital, AWSMapzenTerrarium
+relieve, OSM calles opcional. Navegación libre/pan/zoom/orientación, vista baja
+(NO StreetView/árboles3D), presets/coordenadas, iniciohipotético, medición geodésica,
+inspectorCapas/Escenario/Datos/Guía ocultable y timelinefechasdeobservaciones.
+Tresmódulos: fire-workspace(DSM+UI),fire-world-view(mapa),fire-navigation-model.
+Pruebascontrato nuevas conRED/GREEN; navegador real pan/cambio coordenadas,
+iniciohipotético/medición1.310km/vistabaja/pestañas verificados. ModoDEMlocal
+conservado separado. Servidor http://127.0.0.1:8542/incendios.html . Sin motor de
+propagación ni reclamo de réplica completa delvideo; sin cambiosSIG/Studio.
+
+Continuación: recorte real Quito `data/fire/quito-terrain.json`143506B,
+CopernicusDSM GLO30 AWS2021,120×120celdas30m/3,6km,14400válidas. Script
+`scripts/prepare_quito_fire_terrain.py` consulta ventana COG y reproyecta bilineal;
+no obtiene fecha del incendio/combustible. Botón carga en navegador real verificado
+en http://127.0.0.1:8542/incendios.html . Servidor propio PythonHTTP127.0.0.1 puerto8542.
+Selección dobleclic y pendiente/altura por celda; resuelto desborde del panel.
+Pruebas JS modelo y ESLint aprobadas. Alternativas motores: Pyretechnics también
+restringe comercial; ForeFireGPLv3 candidato; PyrothermelMIT wheelcp312, equipo
+solo3.13/3.14. No instalados, sin propagación simulada/operativa.
+
+Nueva `incendios.html`, enlazada desde laboratorio.html: Three.js existente,
+carga DEM JSON local EPSG32717, grilla/nodata/procedencia, cámara3D y punto
+hipotético; parámetros viento/duración y exportación configuration_only_not_simulated.
+GeoJSON detecciones fechadas consultable en ficha temporal, aún NO superpuesto
+al DEM. Sin datos reales precargados ni propagación animada inventada.
+Conversor `scripts/prepare_fire_dem.py` recorta DEM preparado sin remuestreo,
+preserva NoData y rechaza sobrescritura. Documento LABORATORIO-INCENDIOS.md.
+ELMFIRE revisado: Linux/WSL, actualmente no instalado en equipo; licencia actual
+AGPL+Commons Clause y uso comercial separado según elmfire.io. NO instalado,
+sin aceptación de licencia ni modificación de seguridad. Pendiente decisión motor,
+caso oficial de verificación, datos reales y validación de incendio ecuatoriano.
+No commit/push en esta continuación. SIG/Studio intactos.
 
 ## Piloto de parcelas · trabajo aditivo, no publicado
 
@@ -527,3 +885,42 @@ Checkpoint válido: este archivo. No se generaron editor-closure-checkpoint.json
 - Instancia aislada de fallo: 8528; fixture dev/studio_visual_failure_server.py, identidad tmp/visual-failure-server-identity.json. Se cerrará solo tras verificar identidad.
 - Normal http://127.0.0.1:8526 conservado (identidad leída PID 27784); puede mostrar código anterior. Lanzador normal: powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\production\video_studio\launch.ps1'. Procedimiento verificado de reinicio en documentation/V1-ARRANQUE.md.
 - Siguiente paso: capturar y comprobar los paneles finales en ambas resoluciones y formatos existentes.
+
+## Mazar: montaje integrado en videos — 20/10/2026
+
+- Proyecto canónico trasladado a `videos/mazar-agua-y-apagones/`; no mantener el antiguo borrador aislado de `_local/science-videos` como versión editable.
+- 172 s / seis escenas con la identidad vigente de los últimos videos: papel/crema, jade, Lora/Atkinson, arte conceptual discreto y créditos. Incluye ambos tramos ópticos, explicación de máscaras, sensores, mecanismo hidroeléctrico y curvas diarias CELEC. Guion y fuentes dentro de la misma carpeta.
+- Check HyperFrames con navegador ejecutado: sin errores; contraste 69/69. Siete pruebas Mazar y revisión JavaScript del visor pasan. Registro de límites en `evidencia/REVISION-20261020.md`.
+- Para revisar: `videos/mazar-agua-y-apagones/revisar.ps1` (puerto solicitado 3041; usar URL efectiva impresa). Sin voz, MP4 final ni publicación. Delimitación de agua y correlación con cortes siguen sin validar; no confundir montaje completo con validación científica pendiente.
+
+### Corrección posterior solicitada: radar y máscara
+
+- Estado vigente del video Mazar: **228 s / ocho escenas**. Radar real incorporado: dos tramos, tres fechas S1A y cuatro S1C, en bloques separados con escala VV fija −30 a +5 dB. Fuentes, huellas y grillas en `videos/mazar-agua-y-apagones/evidencia/radar-manifest.json`.
+- Máscara: se reemplazó la vista SCL rayada por el candidato NDWI original transparente sobre RGB; no se rellenaron zonas omitidas ni se afirmó una orilla validada. La escena explica el fallo, no lo presenta como medición definitiva. Guion y documentos de la carpeta actualizados.
+- Check de 228 s con navegador: sin errores; contraste 71/71. Tres pruebas de integridad de video pasan. Revisión editable sigue en puerto 3041. Sin MP4 ni publicación.
+
+### Mazar: dirección y NDWI continuos vigentes
+
+- Última revisión **242 s / nueve escenas** en la misma carpeta y puerto 3041. direction.py controla la narración vigente. PDF del taller de Henry y Suesca revisados para diferenciar NDWI continuo, máscara binaria y contornos.
+- NDWI ahora L1C/TOA en grises con escala de visualización fija, junto al RGB de las mismas tres fechas. Los ensayos L2A se conservan como evidencia separada, no se mezclan ni se declaran validados. Datos, fórmula, escala/offset, hashes y límites en evidencia/ndwi-toa.json.
+- Nuevas observaciones de noviembre: óptica 11/11/2024 y radar 18/11/2024; completan el episodio histórico junio–noviembre 2024–febrero 2025. Cotas CELEC verificadas para bajada/recuperación. No se afirma recuperación posterior al descenso 2026.
+- Orden: resultado/pregunta -> color natural -> esquema Sentinel-2/nubes -> NDWI -> esquema Sentinel-1 -> radar histórico -> radar 2026 -> mecanismo eléctrico -> límites de la comparación con apagones.
+- Check con navegador sin errores; cinco pruebas de integridad del proyecto pasan. Datos de descarga acotados guardados dentro del proyecto videos. Sin voz final, MP4 ni publicación; superficies/correlación siguen sin validar.
+
+### Mazar vigente: secuencia óptica única e inventario completo
+
+- **234 s / ocho escenas**. Sentinel-2 aparece solo en 00:22–01:02, antes de su explicación: ambos tramos avanzan juntos por cinco fechas; RGB y NDWI alternan dentro de la misma fecha, sin segunda vuelta. Después del esquema óptico se pasa directamente al radar. Se retiró el archivo generado obsoleto 03-metodo.html; no se borraron datos originales.
+- Verificados y montados **10 RGB + 6 NDWI + 16 radar**. Inventario/rutas/tiempos en videos/mazar-agua-y-apagones/evidencia/imagenes-montadas.json y manifiestos. Radar recupera abril de 2024; óptica usa también abril 2024 y agosto 2026. Ensayos no validados y capturas no se presentan como observaciones adicionales.
+- Radar recalculado desde rasters, con paleta compartida de alto contraste y rango fijo −30 a +5 dB; leyenda consistente. Datos físicos, NoData y separación de plataformas preservados.
+- Siete pruebas del proyecto pasan; check con navegador sin errores. Revisión sigue en http://localhost:3041/#project/mazar-agua-y-apagones . Sin MP4 final ni publicación.
+
+### Mazar: corrección vigente del orden y los conectores
+
+- Se conservan 234 s, ocho escenas y el inventario 10 RGB + 6 NDWI + 16 radar. Orden actual: gráfica -> imágenes Sentinel-2 -> explicación óptica -> radar histórico -> radar 2026 -> explicación radar -> hidroelectricidad -> comparación eléctrica. Ambas secuencias radar están ANTES de su esquema (02:36).
+- Nuevo enganche gráfica→imágenes: «Antes de responder, hay otra pregunta: ¿cómo se ve esa bajada desde el espacio?». El final radar pregunta qué mide el sensor; el esquema responde. Después se conecta el cambio observado con la generación eléctrica. Narración, textos de revisión y STORYBOARD sincronizados desde direction.py.
+- Pruebas de orden actualizadas para impedir que el esquema radar vuelva a colocarse antes de sus imágenes. No se alteraron datos, paletas, leyendas científicas ni límites de validez.
+
+### Mazar: paleta radar monocroma vigente
+
+- Henry rechazó el naranja y pidió blanco/negro como el NDWI. Las 16 vistas radar y leyendas se regeneraron en grises inversos: blanco=eco débil, negro=fuerte. No volver a la paleta naranja ni azul–arena sin petición.
+- No es una máscara validada de agua: las sombras también pueden verse blancas. Datos, grillas, NoData, rango −30 a +5 dB, inventario y orden conservados. Solo cambian paleta y referencias a colores en guion/rótulos.

@@ -1,5 +1,19 @@
-param([switch]$NoBrowser)
+param([switch]$NoBrowser, [switch]$Resume)
 $ErrorActionPreference = 'Stop'
+$studioPauseRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+$studioPauseMarker = Join-Path $studioPauseRoot '_local/video-studio/PAUSADO.json'
+if (Test-Path -LiteralPath $studioPauseMarker) {
+    if (!$Resume) {
+        $studioPauseMessage = 'SIG y Studio estan pausados. La web y los videos siguen disponibles. Consulta documentation/PAUSA-SIG-STUDIO-20261023.md. Para reactivar: launch.ps1 -Resume.'
+        Write-Output $studioPauseMessage
+        if (!$NoBrowser) {
+            Add-Type -AssemblyName System.Windows.Forms
+            [System.Windows.Forms.MessageBox]::Show($studioPauseMessage, 'Ecuador Vivo - SIG y Studio pausados') | Out-Null
+        }
+        exit 0
+    }
+    Remove-Item -LiteralPath $studioPauseMarker
+}
 Remove-Item Env:ECUADOR_VIVO_DEVELOPMENT_RELOAD -ErrorAction SilentlyContinue
 $studioRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $studioEnv = Join-Path $studioRoot '_local/video-studio/.venv'

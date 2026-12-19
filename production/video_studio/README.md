@@ -1,5 +1,21 @@
 # Estudio local de video
 
+## Estado: en pausa desde el 23 de octubre de 2026
+
+Por decisión del autor se priorizan la web y el contenido, no el mantenimiento
+del editor propio. Se conserva el código; se retiraron las instalaciones
+exclusivas y los mapas/proyectos locales descartados expresamente por el usuario.
+Los videos HyperFrames/Remotion y el panel web son independientes y continúan.
+
+El lanzador detecta `_local/video-studio/PAUSADO.json` y muestra un aviso sin
+arrancar ni instalar nada. La reanudación requiere `launch.ps1 -Resume`.
+Guía completa, alcance y reinstalación:
+[Pausa de SIG y Studio](../../documentation/PAUSA-SIG-STUDIO-20261023.md).
+Reinstalar el código **no recupera los proyectos borrados**.
+
+Los apartados siguientes conservan la documentación técnica para una eventual
+reanudación; no significan que el editor esté actualmente en ejecución.
+
 Editor audiovisual y científico de Ecuador Vivo sobre Streamlit. Inicio de usuario: doble clic en `Abrir editor de videos.vbs` en la raíz del repositorio.
 
 La aplicación actual reúne **Inicio, SIG, Studio y Recursos**. `launch.ps1`

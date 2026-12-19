@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+assert.ok(existsSync(new URL('../assets/vendor/maplibre-6.14.0/maplibre-gl-worker.mjs',import.meta.url)),'The ESM distribution requires its sibling worker');
+import {parseLocation,routeDistance,observationsGeoJSON,geographicScenario} from '../assets/js/fire-navigation-model.js';
+assert.deepEqual(parseLocation('-78.472, -0.199'),[-78.472,-.199]);
+assert.throws(()=>parseLocation(''));assert.throws(()=>parseLocation('91,200'));assert.throws(()=>parseLocation('0,0,0'));
+assert.equal(routeDistance([[0,0]]),0);
+assert.ok(Math.abs(routeDistance([[0,0],[0,1]])-111195)<100);
+const points=observationsGeoJSON([{lon:-78,lat:0,observed_at:'2024-01-01T00:00:00Z',source:'fixture'}],0);
+assert.equal(points.features.length,1);assert.equal(points.features[0].geometry.type,'Point');
+assert.equal(observationsGeoJSON([],0).features.length,0);
+const state=geographicScenario({center:[-78.4,-.2],zoom:14,pitch:60,bearing:20},[-78.4,-.2],[[0,0],[0,1]],{wind:'15',direction:'90',hours:'6'});
+assert.equal(state.engine,null);assert.equal(state.status,'configuration_only_not_simulated');assert.equal(state.route.role,'measurement_not_evacuation_route');
+assert.throws(()=>geographicScenario({},[-78,0],[],{wind:'',direction:'0',hours:'1'}));
+console.log('Free navigation contracts: coordinates, distances, dated detections and hypothetical exports passed.');

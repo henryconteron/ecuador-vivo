@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {headAdvance} from '../assets/js/fire-projection-model.js';
+const origin=[-78.47,-.2];
+const receipt={operational:false,status:'hypothetical_homogeneous_surface_fire',inputs:{minutes:60},head_distance_m:1000,results:{direction:90}};
+const end=headAdvance(origin,receipt,60).features[0].geometry.coordinates[1];
+assert.ok(end[0]>origin[0]);assert.ok(Math.abs(end[1]-origin[1])<.00001);
+assert.equal(headAdvance(origin,receipt,0).features.length,0);
+assert.throws(()=>headAdvance(origin,receipt,61));
+assert.throws(()=>headAdvance([Infinity,0],receipt,30));
+assert.throws(()=>headAdvance(origin,{...receipt,operational:true},30));
+const half=headAdvance(origin,receipt,30).features[0].properties;
+assert.throws(()=>headAdvance(origin,{...receipt,inputs:{minutes:60,slope_degrees:20}},30));
+const slope=headAdvance(origin,{...receipt,head_horizontal_distance_m:800,inputs:{minutes:60,slope_degrees:20}},30);
+assert.equal(slope.features[0].properties.distance_m,400);
+assert.equal(half.distance_m,500);assert.equal(half.role,'idealized_head_advance_not_perimeter');
+console.log('Idealized head advance: geographic direction, elapsed time and non-operational contract passed.');

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "case_id": "guapulo-20240924",
+  "title": "Guápulo–Auqui, septiembre de 2024",
+  "status": "historical_evidence_NOT_reconstruction",
+  "operational": false,
+  "field_validated": false,
+  "timezone": "America/Guayaquil",
+  "observed_ignition_coordinate": null,
+  "timed_observed_perimeters": [],
+  "existing_forefire_case_is_hypothetical_not_this_event": true,
+  "municipal_vector_discovery": {
+    "source":"https://geoquito.quito.gob.ec/server/rest/services/Hosted/incendios_forestales_dmq_a/FeatureServer",
+    "affectation_layer_id":1,
+    "operational_quadrants_layer_id":2,
+    "affectation_features_archived":61,
+    "quadrants_archived":6,
+    "spatial_candidates_intersecting_crop":25,
+    "case_identity_verified":false,
+    "observed_at":null,
+    "source_fields_lack_event_and_time":true,
+    "two_invalid_geometries_repaired_in_analysis_copy_only":true,
+    "public_redistribution_authorized":false,
+    "local_receipt":"_local/fire-history/guapulo-20240924/municipal-vectors/audit.json"
+  },
+  "spectral_analysis": {
+    "status":"computed_change_NOT_burned_area_or_validation",
+    "pre_scene":"S2A_17MQV_20240917_0_L2A",
+    "post_scene":"S2A_17MQV_20241007_0_L2A",
+    "bands":["B8A","B12"],
+    "resolution_m":20,
+    "joint_valid_fraction":0.7402701043585022,
+    "joint_valid_cells":24118,
+    "qa":"SCL4/5 en ambas fechas; erosion cuadrada de radio2 celdas; NoData conservado",
+    "smoke_free_verified":false,
+    "burned_area_ha":null,
+    "severity_classes_validated":false,
+    "local_receipt":"_local/fire-history/guapulo-20240924/spectral-change/analysis.json"
+  },
+  "sources": [
+    {"id":"sngr01","publisher":"SNGR","url":"https://www.gestionderiesgos.gob.ec/wp-content/uploads/2024/09/SitRep-No.-01-Incendios-Forestales-24092024-al-24092024-4.pdf","publication":"2024-09-24T22:38:00-05:00"},
+    {"id":"sngr03","publisher":"SNGR","url":"https://www.gestionderiesgos.gob.ec/wp-content/uploads/2024/09/SitRep-No.-03-Incendios-Forestales-24092024-al-25092024-1.pdf","publication":"2024-09-25T16:28:00-05:00"},
+    {"id":"sngr09","publisher":"SNGR","url":"https://www.gestionderiesgos.gob.ec/wp-content/uploads/2024/09/SitRep-No.-09-Incendios-Forestales-24092024-al-30092024.pdf","publication":"2024-09-30T16:30:00-05:00"}
+  ],
+  "timeline": [
+    {"time":"2024-09-24T13:30:00-05:00","role":"reporting_period_start_NOT_exact_ignition","source_id":"sngr09","page":1,"description":"Inicio del período que cubre el informe; no acredita la hora exacta de ignición."},
+    {"time":"2024-09-24T20:00:00-05:00","role":"preliminary_reported_area_NOT_timed_perimeter","source_id":"sngr01","page":1,"reported_area_ha":146},
+    {"time":"2024-09-25T16:00:00-05:00","role":"preliminary_reported_area_NOT_timed_perimeter","source_id":"sngr03","page":2,"reported_area_ha":146},
+    {"time":"2024-09-27T17:00:00-05:00","role":"reported_liquidation_NOT_natural_extinction","source_id":"sngr09","page":1,"description":"Liquidación informada tras intervención de los equipos de respuesta."},
+    {"time":"2024-09-30T14:00:00-05:00","role":"preliminary_reported_area_NOT_timed_perimeter","source_id":"sngr09","page":2,"reported_area_ha":193.65}
+  ],
+  "map_reference": {"source_id":"sngr09","page":5,"credit":"Cuerpo de Bomberos Quito — Informe Ejecutivo PMU, 30/09/2024","georeferenced_vector_acquired":false,"map_acquisition_time_verified":false},
+  "weather_reference": {"source_id":"sngr03","page":1,"kind":"INAMHI forecast reproduced in report; NOT station observations","usable_as_measured_wind":false},
+  "missing_for_hindcast": ["Ignición o primer perímetro georreferenciado y fechado","Combustibles y humedad representativos de 2024","Viento y meteorología horarios verificados","Perímetros sucesivos independientes con incertidumbre","Registro espacial/temporal de supresión","Verificar que el dominio DEM cubra toda la huella histórica"],
+  "limitations": ["No interpolar cifras de hectáreas como crecimiento observado","No mover o fechar retrospectivamente el ensayo SH1 para presentarlo como reconstrucción","El inicio del período de informe no es una medición de ignición","Un mapa PDF sin georreferenciación no demuestra precisión posicional","La liquidación incluye intervención humana, no solo propagación física"]
+}

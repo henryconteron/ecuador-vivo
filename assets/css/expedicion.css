@@ -1,4 +1,16 @@
 /* Approved direction 01 / original illustrated landscape, real controls. */
+.home-videos{padding:clamp(32px,5vw,64px) 0;border-bottom:1px solid var(--portal-line)}
+.home-videos-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:24px}
+.home-videos-heading h2{margin:0;font-family:'EV Lora',Georgia,serif;font-size:clamp(27px,4vw,44px);line-height:1.15}
+.home-videos-heading a,.home-video-link{color:#145c4b;font-weight:600}
+.home-video-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));align-items:start;gap:16px;padding:0;margin:0;list-style:none}
+.home-video-card{min-width:0;padding:18px 20px;border:1px solid var(--portal-line);border-radius:8px;background:#fffaf0}
+.home-video-topic{margin:0 0 6px;color:var(--portal-muted);font-size:.85rem}
+.home-video-card h3{margin:0 0 12px;font-size:1.12rem;line-height:1.3}
+.home-video-card summary{cursor:pointer;font-weight:700;padding:8px 0}
+.home-video-card summary:focus-visible,.home-videos a:focus-visible{outline:2px solid #145c4b;outline-offset:3px}
+.home-video-card iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:6px;background:#101a21}
+.home-video-link{display:inline-block;margin-top:4px;font-size:.9rem}
 .portal[data-portal-page=home] .quick-launch{background:#f6ecd8;border-bottom:1px solid var(--portal-line);gap:8px;padding-block:8px}
 .portal[data-portal-page=home] .quick-launch a{color:var(--portal-ink)!important;border:0;background:transparent;border-radius:4px;padding:8px 12px;font-size:12px}
 .portal[data-portal-page=home] .quick-launch a:hover{background:#e4ebda}
