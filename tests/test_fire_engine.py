@@ -2,12 +2,16 @@
 import json
 from pathlib import Path
 import subprocess
+import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+ENGINE_PYTHON = ROOT / '_local/fire-engine/runtime312/python/python.exe' if sys.platform == 'win32' else sys.executable
+
+
 def execute(data=None, verify=False):
     return subprocess.run([
-        str(ROOT / '_local/fire-engine/runtime312/python/python.exe'), '-I',
+        str(ENGINE_PYTHON), '-I',
         str(ROOT / 'scripts/fire_engine.py'), *(['--verify'] if verify else [])],
         input=None if verify else json.dumps(data).encode(), capture_output=True, timeout=15)
 
